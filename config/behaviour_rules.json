@@ -1,0 +1,67 @@
+{
+  "system": {
+    "name": "SENTINEL-X",
+    "version": "2.0.0",
+    "environment": "production-research",
+    "default_fps": 30.0,
+    "default_frame_sample_rate": 2,
+    "max_upload_size_mb": 500,
+    "supported_video_formats": [".mp4", ".avi", ".mov", ".mkv", ".webm"]
+  },
+  "detection": {
+    "model_path": "yolo26n.pt",
+    "confidence_threshold": 0.35,
+    "iou_threshold": 0.45,
+    "target_class_id": 0
+  },
+  "tracking": {
+    "tracker_type": "bytetrack",
+    "track_thresh": 0.40,
+    "match_thresh": 0.80,
+    "track_buffer": 60,
+    "stationary_radius_px": 25.0,
+    "min_stop_duration_sec": 1.5
+  },
+  "reid": {
+    "similarity_threshold": 0.70,
+    "ambiguity_margin": 0.08,
+    "embedding_dim": 512,
+    "max_gallery_embeddings_per_person": 15
+  },
+  "behaviour": {
+    "loitering_threshold_sec": 4.0,
+    "critical_loitering_sec": 15.0,
+    "restricted_proximity_px": 50.0,
+    "restricted_warning_proximity_px": 120.0,
+    "restricted_approach_speed_px_s": 20.0,
+    "min_pacing_reversals": 2,
+    "path_tortuosity_threshold": 2.5,
+    "panic_speed_px_s": 120.0,
+    "theft_interaction_proximity_px": 35.0,
+    "theft_acceleration_spike_px_s": 90.0
+  },
+  "risk_scoring": {
+    "weights": {
+      "loitering": 25.0,
+      "restricted_approach": 25.0,
+      "repeated_pacing": 15.0,
+      "route_anomaly": 12.0,
+      "theft_event": 30.0,
+      "prior_infractions": 15.0
+    },
+    "levels": {
+      "LOW": [0.0, 30.0],
+      "MEDIUM": [31.0, 60.0],
+      "HIGH": [61.0, 80.0],
+      "CRITICAL": [81.0, 100.0]
+    },
+    "min_evidence_points_for_scoring": 5
+  },
+  "prediction": {
+    "kalman_dt": 0.0333,
+    "prediction_steps": 30,
+    "horizon_seconds": 3.0,
+    "min_history_points_for_prediction": 4,
+    "gateway_reach_threshold_px": 80.0
+  }
+}

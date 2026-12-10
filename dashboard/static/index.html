@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SENTINEL-X | Multi-Camera Surveillance & Intelligence Command Center</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="alternate icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/static/style.css?v=202610011225">
+</head>
+<body>
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-left">
+      <div class="brand-logo">
+        <div class="pulse-ring"></div>
+        <span class="logo-text">SENTINEL<span class="highlight">-X</span></span>
+      </div>
+      <div class="system-status-pill">
+        <span class="status-indicator"></span>
+        <span>EDGE INTELLIGENCE ONLINE</span>
+      </div>
+    </div>
+
+    <!-- Main Navigation Interface Tabs -->
+    <nav class="nav-tabs" id="main-nav-tabs">
+      <button class="nav-tab active" data-view="view-cameras" id="tab-cameras">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+        <span>Live Cameras</span>
+      </button>
+
+      <button class="nav-tab" data-view="view-evidence" id="tab-evidence">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Evidence Fusion</span>
+      </button>
+
+      <button class="nav-tab" data-view="view-xai" id="tab-xai">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span>Reasonability</span>
+      </button>
+
+      <button class="nav-tab" data-view="view-guards" id="tab-guards">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>Guard Dispatch</span>
+      </button>
+
+      <button class="nav-tab" data-view="view-alerts" id="tab-alerts">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span>Alert Messages</span>
+        <span class="badge-tab-count" id="badge-alert-count">5</span>
+      </button>
+
+      <button class="nav-tab" data-view="view-sirens" id="tab-sirens">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+        <span>Siren Relays</span>
+      </button>
+    </nav>
+
+    <!-- Top Right Controls: Quick Launchers & System Status -->
+    <div class="nav-right">
+      <div class="cam-select-wrapper">
+        <label for="camera-select-dropdown" class="cam-select-label">FOCUS CAM:</label>
+        <select id="camera-select-dropdown" class="camera-select-dropdown">
+          <option value="all">Matrix View (8 Cameras)</option>
+          <option value="cam_office">CAM-01 ATM</option>
+          <option value="cam_park">CAM-02 Ground Floor East-West Linkway</option>
+          <option value="cam_parking">CAM-03 Vertical Transit Hub</option>
+          <option value="cam_pedestrian">CAM-04 Upper-floor corridor</option>
+          <option value="cam_restaurant">CAM-05 Perimeter Exit</option>
+          <option value="cam_road">CAM-06 Upper-floor view</option>
+          <option value="cam_shop">CAM-07 entry gate</option>
+          <option value="cam_sidewalk">CAM-08 Pedestrians</option>
+        </select>
+      </div>
+
+      <a href="/guard" target="_blank" class="btn btn-rose" id="btn-open-guard-dashboard" style="text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Guard Tab ↗
+      </a>
+
+      <button class="btn btn-outline" id="btn-export-report">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Incident Briefing
+      </button>
+    </div>
+
+  </header>
+
+
+  <!-- Main Multi-Interface Workspace -->
+  <main class="main-workspace">
+    
+    <!-- ========================================== -->
+    <!-- INTERFACE 1: MULTI-CAMERA MATRIX DASHBOARD -->
+    <!-- ========================================== -->
+    <section class="interface-view active" id="view-cameras">
+      <!-- Matrix Top Bar -->
+      <div class="view-header-bar">
+        <div class="view-title-group">
+          <h2>Surveillance Camera Command Matrix</h2>
+          <span class="sub-info">8 Synchronized Edge Feeds with YOLO26 Person Detection & Cross-Camera Re-ID</span>
+        </div>
+        <div class="matrix-controls">
+          <button class="layout-btn active" data-grid="8">8-Cam Matrix</button>
+          <button class="layout-btn" data-grid="6">6-Cam Grid</button>
+          <button class="layout-btn" data-grid="4">4-Cam Quad</button>
+          <button class="layout-btn" data-grid="1">Single Focus</button>
+        </div>
+      </div>
+
+      <!-- Camera Grid Container -->
+      <div class="cameras-matrix-grid grid-8" id="cameras-grid-container">
+        
+        <!-- CAM 1: ATM -->
+        <div class="cam-feed-card alert-card" id="card-cam_office" data-cam="cam_office">
+          <div class="cam-feed-header">
+            <div class="cam-info">
+              <span class="cam-number">CAM-01</span>
+              <span class="cam-area-title">ATM</span>
+            </div>
+            <div class="cam-status-badges">
+              <span class="badge badge-danger">CRITICAL (88%)</span>
+              <span class="badge badge-live">LIVE 30 FPS</span>
+            </div>
+          </div>
+          <div class="cam-viewport-frame">
+            <video class="feed-video" src="/videos/Burglary001_x264A.mp4" loop muted playsinline autoplay></video>
+            <canvas class="feed-overlay-canvas" id="canvas-cam_office"></canvas>
+            <div class="cam-hud-bottom">
+              <span class="hud-target text-danger">Target P17 Detected (robbery)</span>
+            </div>
+          </div>
+          <div class="cam-action-bar">
+            <button class="btn btn-xs btn-outline btn-cam-focus" data-cam="cam_office">&#128269; Focus</button>
+            <button class="btn btn-xs btn-cyan btn-cam-xai" data-cam="cam_office">&#129504; Why Alert?</button>
+            <button class="btn btn-xs btn-outline btn-cam-guard" data-cam="cam_office">&#128110; Dispatch</button>
+            <button class="btn btn-xs btn-rose btn-cam-siren" data-cam="cam_office">&#128266; Siren</button>
+          </div>
+        </div>
+
+        <!-- CAM 2: Ground Floor East-West Linkway -->
+        <div class="cam-feed-card" id="card-cam_park" data-cam="cam_park">
+          <div class="cam-feed-header">
+            <div class="cam-info">
+              <span class="cam-number">CAM-02</span>
+              <span class="cam-area-title">Ground Floor East-West Linkway</span>
+            </div>
+            <div class="cam-status-badges">
+              <span class="badge badge-success">NORMAL (14%)</span>
+              <span class="badge badge-live">LIVE 30 FPS</span>
+            </div>
+          </div>
+          <div class="cam-viewport-frame">
+            <video class="feed-video" src="/videos/Normal_Videos005_x264.mp4" loop muted playsinline autoplay></video>
+            <canvas class="feed-overlay-canvas" id="canvas-cam_park"></canvas>
+            <div class="cam-hud-bottom">
+              <span class="hud-target">3 Pedestrians (Nominal)</span>
+            </div>
+          </div>
+          <div class="cam-action-bar">
+            <button class="btn btn-xs btn-outline btn-cam-focus" data-cam="cam_park">&#128269; Focus</button>
+            <button class="btn btn-xs btn-cyan btn-cam-xai" data-cam="cam_park">&#129504; Why Alert?</button>
+            <button class="btn btn-xs btn-outline btn-cam-guard" data-cam="cam_park">&#128110; Dispatch</button>
+            <button class="btn btn-xs btn-rose btn-cam-siren" data-cam="cam_park">&#128266; Siren</button>
+          </div>
+        </div>
+
+        <!-- CAM 3: Vertical Transit Hub -->
+        <div class="cam-feed-card warning-card" id="card-cam_parking" data-cam="cam_parking">
+          <div class="cam-feed-header">
+            <div class="cam-info">
+              <span class="cam-number">CAM-03</span>
+              <span class="cam-area-title">Vertical Transit Hub</span>
+            </div>
+            <div class="cam-status-badges">
+              <span class="badge badge-warning">HIGH (76%)</span>
+              <span class="badge badge-live">LIVE 30 FPS</span>
+            </div>
+          </div>
+          <div class="cam-viewport-frame">
+            <video class="feed-video" src="/videos/Stealing004_x264.mp4" loop muted playsinline autoplay></video>
+            <canvas class="feed-overlay-canvas" id="canvas-cam_parking"></canvas>
+            <div class="cam-hud-bottom">
+              <span class="hud-target text-warning">Target P4 (Transit Loiter)</span>
+            </div>
+          </div>
+          <div class="cam-action-bar">
+            <button class="btn btn-xs btn-outline btn-cam-focus" data-cam="cam_parking">&#128269; Focus</button>
+            <button class="btn btn-xs btn-cyan btn-cam-xai" data-cam="cam_parking">&#129504; Why Alert?</button>
+            <button class="btn btn-xs btn-outline btn-cam-guard" data-cam="cam_parking">&#128110; Dispatch</button>
+            <button class="btn btn-xs btn-rose btn-cam-siren" data-cam="cam_parking">&#128266; Siren</button>
+          </div>
+        </div>
+
+        <!-- CAM 4: Upper-floor corridor -->
+        <div class="cam-feed-card" id="card-cam_pedestrian" data-cam="cam_pedestrian">
+          <div class="cam-feed-header">
+            <div class="cam-info">
+              <span class="cam-number">CAM-04</span>
+              <span class="cam-area-title">Upper-floor corridor</span>
+            </div>
+            <div class="cam-status-badges">
+              <span class="badge badge-success">NORMAL (18%)</span>
+              <span class="badge badge-live">LIVE 30 FPS</span>
+            </div>
+          </div>
+          <div class="cam-viewport-frame">
+            <video class="feed-video" src="/videos/Normal_Videos043_x264.mp4" loop muted playsinline autoplay></video>
+            <canvas class="feed-overlay-canvas" id="canvas-cam_pedestrian"></canvas>
+            <div class="cam-hud-bottom">
+              <span class="hud-target">5 Pedestrians (Transit)</span>
+            </div>
+          </div>
+          <div class="cam-action-bar">
+            <button class="btn btn-xs btn-outline btn-cam-focus" data-cam="cam_pedestrian">&#128269; Focus</button>
+            <button class="btn btn-xs btn-cyan btn-cam-xai" data-cam="cam_pedestrian">&#129504; Why Alert?</button>
+            <button class="btn btn-xs btn-outline btn-cam-guard" data-cam="cam_pedestrian">&#128110; Dispatch</button>
+            <button class="btn btn-xs btn-rose btn-cam-siren" data-cam="cam_pedestrian">&#128266; Siren</button>
+          </div>
+        </div>
+
+        <!-- CAM 5: Perimeter Exit -->
+        <div class="cam-feed-card alert-card" id="card-cam_restaurant" data-cam="cam_restaurant">
+          <div class="cam-feed-header">
+            <div class="cam-info">
+              <span class="cam-number">CAM-05</span>
+              <span class="cam-area-title">Perimeter Exit</span>
+            </div>
+            <div class="cam-status-badges">
+              <span class="badge badge-danger">CRITICAL (92%)</span>
+              <span class="badge badge-live">LIVE 30 FPS</span>
+            </div>
+          </div>
+          <div class="cam-viewport-frame">
+            <video class="feed-video" src="/videos/Assault025_x264.mp4" loop muted playsinline autoplay></video>
+            <canvas class="feed-overlay-canvas" id="canvas-cam_restaurant"></canvas>
+            <div class="cam-hud-bottom">
+              <span class="hud-target text-danger">Target P22 (Physical Altercation)</span>
+            </div>
+          </div>
+          <div class="cam-action-bar">
+            <button class="btn btn-xs btn-outline btn-cam-focus" data-cam="cam_restaurant">&#128269; Focus</button>
+            <button class="btn btn-xs btn-cyan btn-cam-xai" data-cam="cam_restaurant">&#129504; Why Alert?</button>
+            <button class="btn btn-xs btn-outline btn-cam-guard" data-cam="cam_restaurant">&#128110; Dispatch</button>
+            <button class="btn btn-xs btn-rose btn-cam-siren" data-cam="cam_restaurant">&#128266; Siren</button>
+          </div>
+        </div>
+
+        <!-- CAM 6: Upper-floor view -->
+        <div class="cam-feed-card warning-card" id="card-cam_road" data-cam="cam_road">
+          <div class="cam-feed-header">
+            <div class="cam-info">
+              <span class="cam-number">CAM-06</span>
+              <span class="cam-area-title">Upper-floor view</span>
+            </div>
+            <div class="cam-status-badges">
+              <span class="badge badge-warning">HIGH (72%)</span>
+              <span class="badge badge-live">LIVE 30 FPS</span>
+            </div>
+          </div>
+          <div class="cam-viewport-frame">
+            <video class="feed-video" src="/videos/RoadAccidents018_x264.mp4" loop muted playsinline autoplay></video>
+            <canvas class="feed-overlay-canvas" id="canvas-cam_road"></canvas>
+            <div class="cam-hud-bottom">
+              <span class="hud-target text-warning">Lane Stoppage & Obstruction</span>
+            </div>
+          </div>
+          <div class="cam-action-bar">
+            <button class="btn btn-xs btn-outline btn-cam-focus" data-cam="cam_road">&#128269; Focus</button>
+            <button class="btn btn-xs btn-cyan btn-cam-xai" data-cam="cam_road">&#129504; Why Alert?</button>
+            <button class="btn btn-xs btn-outline btn-cam-guard" data-cam="cam_road">&#128110; Dispatch</button>
+            <button class="btn btn-xs btn-rose btn-cam-siren" data-cam="cam_road">&#128266; Siren</button>
+          </div>
+        </div>
+
+        <!-- CAM 7: entry gate -->
+        <div class="cam-feed-card warning-card" id="card-cam_shop" data-cam="cam_shop">
+          <div class="cam-feed-header">
+            <div class="cam-info">
+              <span class="cam-number">CAM-07</span>
+              <span class="cam-area-title">entry gate</span>
+            </div>
+            <div class="cam-status-badges">
+              <span class="badge badge-warning">HIGH (78%)</span>
+              <span class="badge badge-live">LIVE 30 FPS</span>
+            </div>
+          </div>
+          <div class="cam-viewport-frame">
+            <video class="feed-video" src="/videos/Vandalism015_x264.mp4" loop muted playsinline autoplay></video>
+            <canvas class="feed-overlay-canvas" id="canvas-cam_shop"></canvas>
+            <div class="cam-hud-bottom">
+              <span class="hud-target text-warning">Entry Gate Incident Detected</span>
+            </div>
+          </div>
+          <div class="cam-action-bar">
+            <button class="btn btn-xs btn-outline btn-cam-focus" data-cam="cam_shop">&#128269; Focus</button>
+            <button class="btn btn-xs btn-cyan btn-cam-xai" data-cam="cam_shop">&#129504; Why Alert?</button>
+            <button class="btn btn-xs btn-outline btn-cam-guard" data-cam="cam_shop">&#128110; Dispatch</button>
+            <button class="btn btn-xs btn-rose btn-cam-siren" data-cam="cam_shop">&#128266; Siren</button>
+          </div>
+        </div>
+
+        <!-- CAM 8: Pedestrians -->
+        <div class="cam-feed-card alert-card" id="card-cam_sidewalk" data-cam="cam_sidewalk">
+          <div class="cam-feed-header">
+            <div class="cam-info">
+              <span class="cam-number">CAM-08</span>
+              <span class="cam-area-title">Pedestrians</span>
+            </div>
+            <div class="cam-status-badges">
+              <span class="badge badge-danger">CRITICAL (82%)</span>
+              <span class="badge badge-live">LIVE 30 FPS</span>
+            </div>
+          </div>
+          <div class="cam-viewport-frame">
+            <video class="feed-video" src="/videos/Assault018_x264.mp4" loop muted playsinline autoplay></video>
+            <canvas class="feed-overlay-canvas" id="canvas-cam_sidewalk"></canvas>
+            <div class="cam-hud-bottom">
+              <span class="hud-target text-danger">Aggressive Stalking Vector</span>
+            </div>
+          </div>
+          <div class="cam-action-bar">
+            <button class="btn btn-xs btn-outline btn-cam-focus" data-cam="cam_sidewalk">&#128269; Focus</button>
+            <button class="btn btn-xs btn-cyan btn-cam-xai" data-cam="cam_sidewalk">&#129504; Why Alert?</button>
+            <button class="btn btn-xs btn-outline btn-cam-guard" data-cam="cam_sidewalk">&#128110; Dispatch</button>
+            <button class="btn btn-xs btn-rose btn-cam-siren" data-cam="cam_sidewalk">&#128266; Siren</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- INTERFACE: CROSS-CAMERA EVIDENCE FUSION    -->
+    <!-- ========================================== -->
+    <section class="interface-view" id="view-evidence">
+      <div class="view-header-bar">
+        <div class="view-title-group">
+          <h2>Context-Aware Cross-Camera Evidence Fusion</h2>
+          <span class="sub-info">Person-centric evidence registry combining raw camera sightings, Re-ID associations, behavioral anomalies, trajectory forecasts, and human verification decisions.</span>
+        </div>
+        <div class="cam-select-wrapper">
+          <label class="cam-select-label">SELECT TARGET:</label>
+          <select id="evidence-target-select" class="camera-select-dropdown">
+            <option value="P17_SUSPECT">P17_SUSPECT (CAM-01 ATM Snatch Suspect) - CRITICAL</option>
+            <option value="P04_VICTIM">P04_VICTIM (Concourse Shopper) - NORMAL</option>
+            <option value="P1">P1 (Authorized Staff - CAM-01) - LOW</option>
+            <option value="P22_SUSPECT">P22_SUSPECT (CAM-05 Perimeter Exit - Physical Altercation) - CRITICAL</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="evidence-fusion-grid">
+        <!-- Column 1: Predictive Security Evidence Card (Phase 13) -->
+        <div class="panel evidence-dossier-panel" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="panel-header">
+            <span class="panel-title">&#128737;&#65039; Predictive Security Evidence Card</span>
+            <span class="badge badge-danger" id="dossier-risk-badge">CRITICAL</span>
+          </div>
+
+          <!-- Section: Incident & Identity Key -->
+          <div style="background:var(--bg-primary); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <span style="font-size:0.68rem; color:var(--text-muted); text-transform:uppercase;">Incident ID</span>
+              <span class="badge badge-outline" style="font-family:var(--font-mono); font-weight:700; color:var(--cyan-accent);" id="dossier-incident-id">SX-0042</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <span style="font-size:0.68rem; color:var(--text-muted); text-transform:uppercase;">Event Type</span>
+              <strong style="font-size:0.75rem; color:var(--rose-accent);" id="dossier-event-type">SUSPECTED_THEFT</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <span style="font-size:0.68rem; color:var(--text-muted); text-transform:uppercase;">Source Camera</span>
+              <span style="font-size:0.72rem; color:var(--text-primary); font-family:var(--font-mono);" id="dossier-source-cam">CAM-01 (Zone 1)</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <span style="font-size:0.68rem; color:var(--text-muted); text-transform:uppercase;">Event Timestamp</span>
+              <span style="font-size:0.72rem; color:var(--text-muted); font-family:var(--font-mono);" id="dossier-timestamp">18:37:03</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <span style="font-size:0.68rem; color:var(--text-muted); text-transform:uppercase;">Current Track</span>
+              <span style="font-size:0.72rem; color:var(--text-primary); font-family:var(--font-mono);" id="dossier-track-id">Track #10</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:0.68rem; color:var(--text-muted); text-transform:uppercase;">Global Person ID</span>
+              <strong style="font-size:0.85rem; color:var(--cyan-accent); font-family:var(--font-mono);" id="dossier-person-id">P17_SUSPECT</strong>
+            </div>
+          </div>
+
+          <!-- Section: Risk & Verification Metrics -->
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px;">
+            <div style="background:var(--bg-primary); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); padding:8px;">
+              <div style="font-size:0.65rem; color:var(--text-muted); text-transform:uppercase;">Context Risk</div>
+              <strong style="font-size:1rem; color:var(--rose-accent);" id="dossier-risk-score">92.5/100</strong>
+            </div>
+            <div style="background:var(--bg-primary); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); padding:8px;">
+              <div style="font-size:0.65rem; color:var(--text-muted); text-transform:uppercase;">Evidence Conf.</div>
+              <strong style="font-size:1rem; color:var(--cyan-accent);" id="dossier-ev-conf">92%</strong>
+            </div>
+            <div style="background:var(--bg-primary); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); padding:8px;">
+              <div style="font-size:0.65rem; color:var(--text-muted); text-transform:uppercase;">Prediction Prob.</div>
+              <strong style="font-size:1rem; color:var(--emerald-accent);" id="dossier-pred-prob">84%</strong>
+            </div>
+            <div style="background:var(--bg-primary); border:1px solid var(--border-subtle); border-radius:var(--radius-sm); padding:8px;">
+              <div style="font-size:0.65rem; color:var(--text-muted); text-transform:uppercase;">Human Review</div>
+              <strong style="font-size:0.75rem; color:var(--amber-accent);" id="dossier-review-status">NEW (UNVERIFIED)</strong>
+            </div>
+          </div>
+
+          <!-- Section: Movement Forecast & Destination -->
+          <div style="background:var(--bg-primary); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:10px;">
+            <div style="font-size:0.68rem; font-weight:700; color:var(--text-secondary); text-transform:uppercase; margin-bottom:6px;">Forward Movement Intelligence</div>
+            <div style="font-size:0.72rem; color:var(--text-primary); margin-bottom:4px;">
+              <span>Predicted Next Zone:</span> <strong style="color:var(--emerald-accent);" id="dossier-pred-zone">Zone 5 - Exit Portal (CAM-05)</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:var(--text-muted); margin-bottom:4px;">
+              <span>Estimated Arrival (ETA):</span> <strong style="color:var(--text-primary);" id="dossier-pred-eta">14.0s</strong>
+            </div>
+            <div style="font-size:0.68rem; color:var(--text-muted);">
+              <span>Uncertainty:</span> <span id="dossier-pred-uncertainty" style="color:var(--amber-accent); font-family:var(--font-mono);">±35.0px Trajectory Dispersion</span>
+            </div>
+          </div>
+
+          <!-- Section: Cross-Camera History & Supporting Evidence -->
+          <div class="cross-cam-history-box" style="background:var(--bg-primary); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:10px;">
+            <div style="font-size:0.68rem; font-weight:700; color:var(--text-secondary); text-transform:uppercase; margin-bottom:4px;">Cross-Camera History:</div>
+            <div id="dossier-cross-cam-history" style="font-family:var(--font-mono); font-size:0.7rem; color:var(--cyan-accent); line-height:1.5; margin-bottom:8px; word-break:break-word; overflow-wrap:anywhere;">
+              CAM-01 -> CAM-02 -> CAM-03 -> CAM-04 -> CAM-05
+            </div>
+            <div style="font-size:0.68rem; font-weight:700; color:var(--text-secondary); text-transform:uppercase; margin-bottom:4px;">Supporting Evidence:</div>
+            <div id="dossier-supporting-evidence" style="font-size:0.7rem; color:var(--text-secondary); line-height:1.4;">
+              INTERACTION_HEURISTIC & GROUND_TRUTH_ANNOTATION
+            </div>
+          </div>
+
+          <!-- Section: Recommended Monitoring Action -->
+          <div style="background:var(--bg-primary); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:10px;">
+            <div style="font-size:0.68rem; font-weight:700; color:var(--cyan-accent); text-transform:uppercase; margin-bottom:2px;">Recommended Monitoring Action:</div>
+            <p id="dossier-rec-action" style="font-size:0.7rem; color:var(--text-primary); margin:0; line-height:1.4;">
+              Prioritize monitoring on CAM-05 (North Exit) and stage security review.
+            </p>
+          </div>
+
+          <!-- Section: Simulation Notice / Data Lineage -->
+          <div id="dossier-sim-notice" style="font-size:0.65rem; color:var(--amber-accent); font-family:var(--font-mono); text-align:center;">
+            SIMULATED DEMO: Explicitly ground-truthed scenario for operator validation
+          </div>
+
+          <!-- Action Buttons -->
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <button class="btn btn-rose btn-block btn-sm" id="btn-dossier-review-incident">
+              &#128110; Human Verification & Resolution
+            </button>
+            <button class="btn btn-outline btn-block btn-xs" id="btn-dossier-download-report">
+              &#128196; Download Forensic Dossier (HTML/PDF)
+            </button>
+          </div>
+        </div>
+
+        <!-- Column 2: Categorized Evidence Stream -->
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title">Traceable Evidence Record</span>
+            <span class="badge badge-outline">Traceable to Video Interval</span>
+          </div>
+
+          <!-- Category Filter Tabs -->
+          <div class="evidence-cat-tabs">
+            <button class="evidence-cat-btn active" data-cat="ALL">ALL EVIDENCE</button>
+            <button class="evidence-cat-btn" data-cat="OBSERVED">OBSERVED</button>
+            <button class="evidence-cat-btn" data-cat="INFERRED">INFERRED</button>
+            <button class="evidence-cat-btn" data-cat="PREDICTED">PREDICTED</button>
+            <button class="evidence-cat-btn" data-cat="HUMAN-VERIFIED">HUMAN-VERIFIED</button>
+          </div>
+
+          <div id="evidence-records-feed" style="overflow-y:auto; max-height:calc(100vh - 220px);">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+
+        <!-- Column 3: Station Predictive Map & Camera Priority -->
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title">Predictive Station Map</span>
+            <span class="badge badge-warning" id="priority-eta-badge">Next-Zone ETA: 14s</span>
+          </div>
+
+          <!-- Priority Camera Card -->
+          <div class="camera-priority-card" id="priority-camera-box">
+            <div class="priority-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
+              <span>Recommended Priority Camera</span>
+            </div>
+            <div style="font-size:0.95rem; font-weight:800; color:var(--text-primary); margin-bottom:4px;" id="priority-cam-name">
+              CAM-05: North Exit Portal
+            </div>
+            <p style="font-size:0.72rem; color:var(--text-secondary); margin-bottom:8px;" id="priority-cam-reason">
+              Subject is moving rapidly along upper gallery. Trajectory ray intersection indicates 84% probability of exiting through North Portal.
+            </p>
+            <button class="btn btn-cyan btn-xs btn-block" id="btn-focus-priority-cam">
+              &#128269; Switch Matrix Focus to Camera 05
+            </button>
+          </div>
+
+          <!-- Topology Diagram Canvas -->
+          <div style="background:var(--bg-primary); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:10px; text-align:center;">
+            <div style="font-size:0.68rem; color:var(--text-muted); margin-bottom:8px; text-transform:uppercase;">Facility Gateway Topology Map</div>
+            <canvas id="canvas-station-topology" width="280" height="240" style="display:block; margin:0 auto;"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- INTERFACE 2: REASONABILITY (XAI) DASHBOARD -->
+    <!-- ========================================== -->
+    <section class="interface-view" id="view-xai">
+      <div class="view-header-bar">
+        <div class="view-title-group">
+          <h2>Reasonability (XAI) Threat Attribution & Reasoning Engine</h2>
+          <span class="sub-info">Auditable mathematical justifications explaining exactly <strong>why</strong> alert rates and threat scores are elevated.</span>
+        </div>
+        <div class="xai-selector-group">
+          <label for="xai-area-select" class="xai-label">SELECT SURVEILLANCE AREA:</label>
+          <select id="xai-area-select" class="select-input">
+            <option value="cam_office">CAM-01 ATM - 88.5% CRITICAL</option>
+            <option value="cam_restaurant">CAM-05 Perimeter Exit - 91.0% CRITICAL</option>
+            <option value="cam_sidewalk">CAM-08 Pedestrians - 82.0% CRITICAL</option>
+            <option value="cam_shop">CAM-07 entry gate - 78.5% HIGH</option>
+            <option value="cam_parking">CAM-03 Vertical Transit Hub - 76.0% HIGH</option>
+            <option value="cam_road">CAM-06 Upper-floor view - 72.0% HIGH</option>
+            <option value="cam_pedestrian">CAM-04 Upper-floor corridor - 18.5% NORMAL</option>
+            <option value="cam_park">CAM-02 Ground Floor East-West Linkway - 14.0% NORMAL</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="xai-dashboard-layout">
+        <!-- Left Column: Core Threat Gauge & Root-Cause Narrative -->
+        <div class="xai-left-col">
+          <div class="panel xai-summary-panel">
+            <div class="panel-header">
+              <span class="panel-title">Root-Cause Threat Assessment</span>
+              <span class="badge badge-danger" id="xai-badge-level">CRITICAL THREAT</span>
+            </div>
+            
+            <div class="threat-gauge-wrapper">
+              <div class="gauge-circle" id="xai-gauge-circle">
+                <span class="gauge-value" id="xai-gauge-val">88.5</span>
+                <span class="gauge-max">/ 100 Risk</span>
+              </div>
+              <div class="gauge-details">
+                <h3 id="xai-selected-area-title">Office (Executive & Server Vault)</h3>
+                <p class="anomaly-highlight" id="xai-selected-anomaly">Anomaly: Restricted Area Breach & Vault Loitering</p>
+                <span class="xai-ts" id="xai-evaluated-time">Evaluated via Multi-Object ByteTrack & FAISS Re-ID</span>
+              </div>
+            </div>
+
+            <!-- Natural Language Reason Box -->
+            <div class="xai-narrative-box">
+              <div class="narrative-header">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                <span>&#129504; Why Was This Person Flagged?</span>
+              </div>
+              <p class="narrative-text" id="xai-reason-text">
+                High dwell time (18.4s) inside unauthorized Vault boundary + erratic direction reversals. The subject crossed the physical access boundary with no registered RFID badge, pacing in 4 consecutive angular loops with zero exit velocity.
+              </p>
+            </div>
+
+            <!-- Human-Readable AI Reasoning Cards -->
+            <div class="xai-plain-reasons" id="xai-plain-reasons">
+              <!-- Populated dynamically by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Factor Breakdown Bars & Heatmap Canvas -->
+        <div class="xai-right-col">
+          <div class="panel xai-factors-panel">
+            <div class="panel-header">
+              <span class="panel-title">Feature Attribution Weights (%)</span>
+              <span class="badge badge-primary">Mathematical Contribution</span>
+            </div>
+
+            <div class="factor-bars-list" id="xai-factor-bars-container">
+              <!-- Dwell Time -->
+              <div class="factor-item">
+                <div class="factor-meta">
+                  <span class="factor-name">1. Spatial Dwell Time & Loitering</span>
+                  <span class="factor-pct" id="pct-dwell">42% Contribution</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill fill-danger" id="bar-dwell" style="width: 42%;"></div>
+                </div>
+              </div>
+
+              <!-- Restricted Perimeter -->
+              <div class="factor-item">
+                <div class="factor-meta">
+                  <span class="factor-name">2. Restricted Perimeter Proximity</span>
+                  <span class="factor-pct" id="pct-prox">30% Contribution</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill fill-warning" id="bar-prox" style="width: 30%;"></div>
+                </div>
+              </div>
+
+              <!-- Erratic Heading Reversals -->
+              <div class="factor-item">
+                <div class="factor-meta">
+                  <span class="factor-name">3. Erratic Heading & Pacing Loops</span>
+                  <span class="factor-pct" id="pct-heading">16% Contribution</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill fill-cyan" id="bar-heading" style="width: 16%;"></div>
+                </div>
+              </div>
+
+              <!-- Velocity Spikes -->
+              <div class="factor-item">
+                <div class="factor-meta">
+                  <span class="factor-name">4. Sudden Velocity Spike / Panic Surge</span>
+                  <span class="factor-pct" id="pct-vel">8% Contribution</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill fill-violet" id="bar-vel" style="width: 8%;"></div>
+                </div>
+              </div>
+
+              <!-- Historical Infractions -->
+              <div class="factor-item">
+                <div class="factor-meta">
+                  <span class="factor-name">5. Cross-Camera Prior Infractions</span>
+                  <span class="factor-pct" id="pct-hist">4% Contribution</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill fill-muted" id="bar-hist" style="width: 4%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dwell Heatmap Inspector Canvas -->
+            <div class="heatmap-section">
+              <div class="heatmap-header">
+                <span>Spatial Density Dwell Heatmap & Trajectory Trail</span>
+                <span class="badge badge-outline">2D Gaussian Density</span>
+              </div>
+              <div class="heatmap-canvas-wrapper">
+                <canvas id="canvas-xai-heatmap" class="heatmap-canvas"></canvas>
+              </div>
+            </div>
+
+            <div class="xai-actions-row">
+              <button class="btn btn-cyan btn-sm" id="btn-xai-dispatch">&#128110; Dispatch Guard to this Area</button>
+              <button class="btn btn-rose btn-sm" id="btn-xai-siren">&#128266; Pulse IoT Siren in this Zone</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- INTERFACE 3: GUARD DISPATCH DASHBOARD      -->
+    <!-- ========================================== -->
+    <section class="interface-view" id="view-guards">
+      <div class="view-header-bar">
+        <div class="view-title-group">
+          <h2>Autonomous Security Guard Dispatch Command</h2>
+          <span class="sub-info">Real-time officer telemetry, zone assignments, tactical intercept routing, and rapid response deployment.</span>
+        </div>
+        <div class="guard-stats-strip">
+          <div class="stat-pill"><span class="pill-label">Total Officers:</span> <span class="pill-val">5 Active</span></div>
+          <div class="stat-pill"><span class="pill-label">Avg Response ETA:</span> <span class="pill-val highlight-val">1.2 Minutes</span></div>
+          <div class="stat-pill alert-pill"><span class="pill-label">Active Deployments:</span> <span class="pill-val">2 Units</span></div>
+        </div>
+      </div>
+
+      <div class="guards-dashboard-grid">
+        <!-- Officer Units List -->
+        <div class="panel guards-list-panel">
+          <div class="panel-header">
+            <span class="panel-title">Security Patrol Officers</span>
+            <span class="badge badge-primary">GPS Monitored</span>
+          </div>
+
+          <div class="guard-cards-container" id="guard-cards-container">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+
+        <!-- Rapid Tactical Dispatch Terminal -->
+        <div class="panel dispatch-terminal-panel">
+          <div class="panel-header">
+            <span class="panel-title">Tactical Directives & Intercom</span>
+            <span class="badge badge-warning">Priority Radio Channel</span>
+          </div>
+
+          <form id="guard-dispatch-form" class="dispatch-form">
+            <div class="form-group">
+              <label>Select Target Surveillance Area:</label>
+              <select id="dispatch-target-area" class="select-input">
+                <option value="CAM-01 ATM">CAM-01 ATM</option>
+                <option value="CAM-02 Ground Floor East-West Linkway">CAM-02 Ground Floor East-West Linkway</option>
+                <option value="CAM-03 Vertical Transit Hub">CAM-03 Vertical Transit Hub</option>
+                <option value="CAM-04 Upper-floor corridor">CAM-04 Upper-floor corridor</option>
+                <option value="CAM-05 Perimeter Exit">CAM-05 Perimeter Exit</option>
+                <option value="CAM-06 Upper-floor view">CAM-06 Upper-floor view</option>
+                <option value="CAM-07 entry gate">CAM-07 entry gate</option>
+                <option value="CAM-08 Pedestrians">CAM-08 Pedestrians</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Assign Officer Unit:</label>
+              <select id="dispatch-guard-select" class="select-input">
+                <option value="G-01">Officer Marcus Vance (Zone A - Nearest)</option>
+                <option value="G-03">Officer David Rodriguez (Zone E - En Route)</option>
+                <option value="G-02">Officer Sarah Chen (Zone C - Patrolling)</option>
+                <option value="G-04">Officer Elena Rostova (Zone H - Available)</option>
+                <option value="G-05">Officer Tyrone Briggs (Zone J - Available)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Action Directive:</label>
+              <select id="dispatch-action-type" class="select-input">
+                <option value="DISPATCH_INTERCEPT">DISPATCH & INTERCEPT UNIDENTIFIED TARGET</option>
+                <option value="LOCKDOWN_PORTAL">ELECTRONIC PORTAL LOCKDOWN & SEAL</option>
+                <option value="ESCORT_TARGET">PATROL & REMOVE UNAUTHORIZED SUBJECT</option>
+                <option value="CROWD_EVACUATE">EXECUTE CROWD PERIMETER CLEARANCE</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Tactical Radio Instructions:</label>
+              <textarea id="dispatch-instruction-text" class="textarea-input" rows="3">Target identified in restricted perimeter with critical threat score (88.5). Proceed to south vault door and initiate non-contact perimeter challenge.</textarea>
+            </div>
+
+            <button type="submit" class="btn btn-rose btn-block" id="btn-submit-dispatch">
+              &#128680; Transmit Rapid Dispatch Order
+            </button>
+          </form>
+
+          <!-- Intercom Dispatch Log -->
+          <div class="dispatch-log-wrapper">
+            <span class="log-title">Live Dispatch Audio & Directive Log</span>
+            <div class="dispatch-log-feed" id="dispatch-log-feed">
+              <div class="log-entry">
+                <span class="log-time">10:14:18</span>
+                <span class="log-msg"><strong>[CMD -> G-01]</strong> Intercept Target P17 at Office Vault Portal. Status: ACKNOWLEDGED.</span>
+              </div>
+              <div class="log-entry">
+                <span class="log-time">10:09:40</span>
+                <span class="log-msg"><strong>[CMD -> G-03]</strong> Mobilize to Restaurant patio for physical altercation containment.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- INTERFACE 4: ALERT MESSAGES DASHBOARD      -->
+    <!-- ========================================== -->
+    <section class="interface-view" id="view-alerts">
+      <div class="view-header-bar">
+        <div class="view-title-group">
+          <h2>Security Threat Alert Archive & Real-Time Event Stream</h2>
+          <span class="sub-info">Synchronized incident feed with severity classification, XAI attributions, and audit verification.</span>
+        </div>
+        <div class="alert-filter-controls">
+          <button class="alert-filter-btn active" data-sev="ALL">All Alerts (5)</button>
+          <button class="alert-filter-btn" data-sev="CRITICAL">Critical (2)</button>
+          <button class="alert-filter-btn" data-sev="HIGH">High (2)</button>
+          <button class="alert-filter-btn" data-sev="MEDIUM">Medium (1)</button>
+        </div>
+      </div>
+
+      <div class="alerts-dashboard-container">
+        <div class="alerts-feed-full" id="alerts-full-list">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- INTERFACE 5: SIREN RELAYS & IOT DASHBOARD  -->
+    <!-- ========================================== -->
+    <section class="interface-view" id="view-sirens">
+      <div class="view-header-bar">
+        <div class="view-title-group">
+          <h2>Decentralized IoT Siren & Emergency Lockdown Relays</h2>
+          <span class="sub-info">Direct hardware relay triggers, 130dB acoustic alarm pulses, optical emergency strobes, and zone safety isolation.</span>
+        </div>
+        <div class="siren-global-actions">
+          <button class="btn btn-rose" id="btn-master-siren-all">&#128266; Pulse All Facility Sirens</button>
+          <button class="btn btn-outline" id="btn-silence-sirens">&#128263; Silence Active Alarms</button>
+        </div>
+      </div>
+
+      <div class="sirens-grid-container" id="sirens-grid-container">
+        
+        <!-- Siren 1: Office Zone -->
+        <div class="siren-card" id="siren-office">
+          <div class="siren-card-top">
+            <div class="siren-title">
+              <span class="siren-zone-tag">ZONE A</span>
+              <h3>Office & Vault Siren Relay</h3>
+            </div>
+            <span class="siren-state-badge badge-standby" id="siren-badge-office">STANDBY</span>
+          </div>
+          <div class="siren-specs">
+            <div class="spec-row"><span>Relay IP:</span> <code>192.168.1.101:8001</code></div>
+            <div class="spec-row"><span>Hardware:</span> <span>Dry Contact Relay 12V</span></div>
+            <div class="spec-row"><span>Output:</span> <span>130dB Piezo + Blue Strobe</span></div>
+            <div class="spec-row"><span>Trigger Risk:</span> <span class="text-danger">>85/100 Score</span></div>
+          </div>
+          <div class="siren-actions">
+            <button class="btn btn-rose btn-block btn-trigger-siren-zone" data-zone="Office (Zone A)">
+              &#128266; Trigger 30s Siren Pulse
+            </button>
+          </div>
+        </div>
+
+        <!-- Siren 2: Restaurant Zone -->
+        <div class="siren-card" id="siren-restaurant">
+          <div class="siren-card-top">
+            <div class="siren-title">
+              <span class="siren-zone-tag">ZONE E</span>
+              <h3>Restaurant Patio Emergency Relay</h3>
+            </div>
+            <span class="siren-state-badge badge-standby" id="siren-badge-restaurant">STANDBY</span>
+          </div>
+          <div class="siren-specs">
+            <div class="spec-row"><span>Relay IP:</span> <code>192.168.1.105:8005</code></div>
+            <div class="spec-row"><span>Hardware:</span> <span>P2P Edge IoT Speaker</span></div>
+            <div class="spec-row"><span>Output:</span> <span>Acoustic Chime + Red Strobe</span></div>
+            <div class="spec-row"><span>Trigger Risk:</span> <span class="text-danger">>80/100 Score</span></div>
+          </div>
+          <div class="siren-actions">
+            <button class="btn btn-rose btn-block btn-trigger-siren-zone" data-zone="Restaurant Patio (Zone E)">
+              &#128266; Trigger 30s Siren Pulse
+            </button>
+          </div>
+        </div>
+
+        <!-- Siren 3: Parking Facility -->
+        <div class="siren-card" id="siren-parking">
+          <div class="siren-card-top">
+            <div class="siren-title">
+              <span class="siren-zone-tag">ZONE C</span>
+              <h3>Parking Lot Sub-Level Siren</h3>
+            </div>
+            <span class="siren-state-badge badge-standby" id="siren-badge-parking">STANDBY</span>
+          </div>
+          <div class="siren-specs">
+            <div class="spec-row"><span>Relay IP:</span> <code>192.168.1.103:8003</code></div>
+            <div class="spec-row"><span>Hardware:</span> <span>Industrial Strobe Relay</span></div>
+            <div class="spec-row"><span>Output:</span> <span>Dual 130dB Horn Strobe</span></div>
+            <div class="spec-row"><span>Trigger Risk:</span> <span class="text-warning">>75/100 Score</span></div>
+          </div>
+          <div class="siren-actions">
+            <button class="btn btn-rose btn-block btn-trigger-siren-zone" data-zone="Parking (Zone C)">
+              &#128266; Trigger 30s Siren Pulse
+            </button>
+          </div>
+        </div>
+
+        <!-- Siren 4: Train Platform -->
+        <div class="siren-card" id="siren-train">
+          <div class="siren-card-top">
+            <div class="siren-title">
+              <span class="siren-zone-tag">ZONE J</span>
+              <h3>Train Platform Safety Alarm</h3>
+            </div>
+            <span class="siren-state-badge badge-standby" id="siren-badge-train">STANDBY</span>
+          </div>
+          <div class="siren-specs">
+            <div class="spec-row"><span>Relay IP:</span> <code>192.168.1.110:8010</code></div>
+            <div class="spec-row"><span>Hardware:</span> <span>Track Intrusion Speaker</span></div>
+            <div class="spec-row"><span>Output:</span> <span>Yellow Flasher + Voice Warning</span></div>
+            <div class="spec-row"><span>Trigger Risk:</span> <span class="text-warning">>70/100 Score</span></div>
+          </div>
+          <div class="siren-actions">
+            <button class="btn btn-rose btn-block btn-trigger-siren-zone" data-zone="Train (Zone J)">
+              &#128266; Trigger 30s Siren Pulse
+            </button>
+          </div>
+        </div>
+
+        <!-- Siren 5: Sidewalk East -->
+        <div class="siren-card" id="siren-sidewalk">
+          <div class="siren-card-top">
+            <div class="siren-title">
+              <span class="siren-zone-tag">ZONE H</span>
+              <h3>Sidewalk Arterial Strobe</h3>
+            </div>
+            <span class="siren-state-badge badge-standby" id="siren-badge-sidewalk">STANDBY</span>
+          </div>
+          <div class="siren-specs">
+            <div class="spec-row"><span>Relay IP:</span> <code>192.168.1.108:8008</code></div>
+            <div class="spec-row"><span>Hardware:</span> <span>Pole-Mounted IoT Siren</span></div>
+            <div class="spec-row"><span>Output:</span> <span>Optical White/Red Flash</span></div>
+            <div class="spec-row"><span>Trigger Risk:</span> <span class="text-danger">>80/100 Score</span></div>
+          </div>
+          <div class="siren-actions">
+            <button class="btn btn-rose btn-block btn-trigger-siren-zone" data-zone="Sidewalk (Zone H)">
+              &#128266; Trigger 30s Siren Pulse
+            </button>
+          </div>
+        </div>
+
+        <!-- Siren 6: Highway 405 -->
+        <div class="siren-card" id="siren-highway">
+          <div class="siren-card-top">
+            <div class="siren-title">
+              <span class="siren-zone-tag">ZONE K</span>
+              <h3>Highway Electronic Advisory VMS</h3>
+            </div>
+            <span class="siren-state-badge badge-standby" id="siren-badge-highway">STANDBY</span>
+          </div>
+          <div class="siren-specs">
+            <div class="spec-row"><span>Relay IP:</span> <code>192.168.1.111:8011</code></div>
+            <div class="spec-row"><span>Hardware:</span> <span>Variable Message Signboard</span></div>
+            <div class="spec-row"><span>Output:</span> <span>Hazard Warning Display</span></div>
+            <div class="spec-row"><span>Trigger Risk:</span> <span class="text-warning">>60/100 Score</span></div>
+          </div>
+          <div class="siren-actions">
+            <button class="btn btn-rose btn-block btn-trigger-siren-zone" data-zone="Highway (Zone K)">
+              &#128266; Trigger 30s Siren Pulse
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  <!-- High-Priority Incident Alert Banner -->
+  <div class="high-priority-banner" id="high-priority-banner" style="display:none;">
+    <div class="banner-header">
+      <div class="banner-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span>HIGH-PRIORITY INCIDENT</span>
+      </div>
+      <button class="btn btn-xs btn-outline" id="btn-banner-close" style="padding:2px 6px;">&times;</button>
+    </div>
+    <div style="font-size:0.78rem; line-height:1.5; color:var(--text-primary);">
+      <div><strong>Incident:</strong> <span id="banner-incident-id" style="color:var(--rose-accent); font-family:var(--font-mono);">SX-0042</span></div>
+      <div><strong>Event:</strong> <span id="banner-event-type">Suspected phone snatching</span></div>
+      <div><strong>Camera:</strong> <span id="banner-camera-id" style="font-family:var(--font-mono);">cam_blr_01 (Concourse)</span></div>
+      <div><strong>Timestamp:</strong> <span id="banner-timestamp">18:37:03</span></div>
+      <div><strong>Evidence:</strong> <span style="color:var(--cyan-accent);">Available for review</span></div>
+      <div><strong>Tracking status:</strong> <span style="color:var(--emerald-accent);">Cross-camera tracking in progress</span></div>
+      <div style="margin-top:6px; color:var(--amber-accent); font-size:0.72rem;">
+        <strong>Recommended action:</strong> Review source clip and prioritise monitoring of the predicted zone (Exit Corridor).
+      </div>
+    </div>
+    <div class="banner-actions">
+      <button class="btn btn-cyan btn-xs" id="btn-banner-view-evidence">&#128065; VIEW EVIDENCE</button>
+      <button class="btn btn-outline btn-xs" id="btn-banner-open-cam">&#127909; OPEN CAMERA</button>
+      <button class="btn btn-outline btn-xs" id="btn-banner-acknowledge">&#10003; ACKNOWLEDGE</button>
+      <button class="btn btn-rose btn-xs" id="btn-banner-review">&#9881; REVIEW INCIDENT</button>
+    </div>
+  </div>
+
+  <!-- Incident Briefing & Human Resolution Modal -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title" id="modal-title">Security Incident Briefing: INC-2026-XAI</div>
+        <button class="modal-close" id="modal-close-btn">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body-content">
+        <!-- Rendered briefing -->
+      </div>
+      <div class="modal-footer" id="modal-footer-actions">
+        <button class="btn btn-cyan" id="modal-download-report-btn">&#128196; Download PDF Report</button>
+        <button class="btn btn-outline" id="modal-copy-btn">Copy JSON</button>
+        <button class="btn btn-primary" id="modal-dismiss-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Human Resolution Decision Modal -->
+  <div class="modal-backdrop" id="modal-resolution-backdrop" style="display:none;">
+    <div class="modal-card" style="max-width:620px;">
+      <div class="modal-header">
+        <div class="modal-title" style="color:var(--rose-accent);">Human-Verified Incident Resolution Workflow</div>
+        <button class="modal-close" id="modal-res-close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:14px;">
+          The AI assists security personnel by aggregating multi-camera telemetry. It does not independently establish guilt. Record official human resolution below:
+        </p>
+
+        <div class="form-group" style="margin-bottom:12px;">
+          <label style="font-size:0.75rem; color:var(--text-muted); display:block; margin-bottom:4px;">Incident ID:</label>
+          <input type="text" id="res-incident-id" class="select-input" readonly value="SX-0042" style="font-family:var(--font-mono); font-weight:700;" />
+        </div>
+
+        <div class="form-group" style="margin-bottom:12px;">
+          <label style="font-size:0.75rem; color:var(--text-muted); display:block; margin-bottom:4px;">Operator Name / Badge:</label>
+          <input type="text" id="res-operator-name" class="select-input" value="Supervisor M. Vance [Badge #408]" />
+        </div>
+
+        <div class="form-group" style="margin-bottom:12px;">
+          <label style="font-size:0.75rem; color:var(--text-muted); display:block; margin-bottom:4px;">Official Verification State:</label>
+          <select id="res-status-select" class="select-input">
+            <option value="NEW">NEW (Unreviewed)</option>
+            <option value="UNDER REVIEW">UNDER REVIEW (CCTV Footage Being Checked)</option>
+            <option value="ACKNOWLEDGED">ACKNOWLEDGED (Supervisors Alerted)</option>
+            <option value="SECURITY DISPATCHED">SECURITY DISPATCHED (Officer Units En Route to Exit)</option>
+            <option value="RESOLVED" selected>RESOLVED (Subject Intercepted / Victim Assisted)</option>
+            <option value="FALSE ALARM">FALSE ALARM (Misinterpreted Pedestrian Interaction)</option>
+            <option value="INCONCLUSIVE">INCONCLUSIVE (Camera Occlusion / Insufficient Evidence)</option>
+          </select>
+        </div>
+
+        <div class="form-group" style="margin-bottom:12px;">
+          <label style="font-size:0.75rem; color:var(--text-muted); display:block; margin-bottom:4px;">Operational Mitigation Action:</label>
+          <input type="text" id="res-action-taken" class="select-input" value="Dispatched G-01 to North Exit Portal; Intercepted suspect prior to street egress." />
+        </div>
+
+        <div class="form-group" style="margin-bottom:12px;">
+          <label style="font-size:0.75rem; color:var(--text-muted); display:block; margin-bottom:4px;">Forensic Resolution Notes:</label>
+          <textarea id="res-notes" class="textarea-input" rows="3">Victim confirmed stolen mobile device at 18:38. Footage from BLR-01 and BLR-03 verified hand snatching gesture. Stolen property recovered intact at North Exit Portal gate.</textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" id="btn-cancel-resolution">Cancel</button>
+        <button class="btn btn-rose" id="btn-save-resolution">&#10003; Record Official Resolution Decision</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  <script src="/static/app.js?v=202610161056"></script>
+</body>
+</html>

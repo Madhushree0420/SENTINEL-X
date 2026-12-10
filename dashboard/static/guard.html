@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENTINEL-X | Tactical Guard Operations</title>
+
+    <!-- Include Socket.IO CDN -->
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+
+    <style>
+        body { background-color: #f4f6f9; color: #0f172a; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 20px; }
+        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 15px; margin-bottom: 20px; }
+        .status-badge { padding: 6px 12px; border-radius: 4px; font-weight: bold; font-size: 14px; background: #e2e8f0; color: #0f172a; }
+        .status-online { background: #059669; color: white; }
+        .status-offline { background: #dc2626; color: white; }
+        .filter-section { background: #ffffff; border: 1px solid #e2e8f0; padding: 15px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06); }
+        .filter-section select { background: #f8fafc; color: #0f172a; border: 1px solid #cbd5e1; padding: 8px 12px; border-radius: 4px; font-size: 14px; }
+        .radio-link { background: #ffffff; border: 1px solid #e2e8f0; border-left: 4px solid #0284c7; padding: 12px; margin-bottom: 20px; font-size: 14px; color: #475569; border-radius: 4px; }
+        .alert-card { background: #ffffff; border: 1px solid #e2e8f0; border-left: 6px solid #dc2626; border-radius: 6px; padding: 16px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06); }
+        .btn-ack { background: #0284c7; color: white; border: none; padding: 8px 14px; border-radius: 4px; cursor: pointer; font-weight: bold; margin-top: 10px; }
+        .btn-ack:hover { background: #0369a1; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h2>🛡️ SENTINEL-X | Tactical Guard Operations</h2>
+        <a href="/" style="color: #0284c7; font-weight: 600; text-decoration: none;">← Main Command</a>
+        <div id="connection-status" class="status-badge">Connecting...</div>
+    </div>
+
+    <!-- Officer Identity / Unit Filter -->
+    <div class="filter-section">
+        <label for="officer-select"><strong>Officer Identity / Unit Filter:</strong></label>
+        <select id="officer-select" onchange="filterAlerts()">
+            <option value="ALL">Show All Unit Dispatches</option>
+            <option value="G-01">Officer Marcus Vance (G-01)</option>
+            <option value="G-02">Officer Sarah Chen (G-02)</option>
+            <option value="G-03">Officer David Rodriguez (G-03)</option>
+            <option value="G-04">Officer Elena Rostova (G-04)</option>
+            <option value="G-05">Officer Tyrone Briggs (G-05)</option>
+        </select>
+    </div>
+
+    <div class="radio-link">
+        📡 <strong>Test Radio Link:</strong> Listening for real-time dispatch directives from SENTINEL-X Command Center...
+    </div>
+
+    <h3>Active Dispatches</h3>
+    <div id="alerts-container">
+        <p style="color: #64748b;">No active dispatches. Waiting for automated agent dispatches...</p>
+    </div>
+
+    <script>
+        // Connect via Socket.IO
+        const socket = io();
+        const statusEl = document.getElementById('connection-status');
+        const container = document.getElementById('alerts-container');
+        let allAlerts = [];
+
+        // 1. Connection Event Listeners
+        socket.on('connect', () => {
+            statusEl.textContent = 'ONLINE (Listening)';
+            statusEl.className = 'status-badge status-online';
+        });
+
+        socket.on('disconnect', () => {
+            statusEl.textContent = 'OFFLINE (Reconnecting...)';
+            statusEl.className = 'status-badge status-offline';
+        });
+
+        // 2. Dual Socket Listeners ('new_guard_alert' & 'new_dispatch')
+        function handleIncomingAlert(data) {
+            console.log('[Socket.IO Alert Received]:', data);
+            if (!data) return;
+
+            // Prevent duplicate display if both events are received for the same action_id
+            if (data.action_id && allAlerts.some(a => a.action_id === data.action_id)) {
+                return;
+            }
+
+            // Store alert data
+            allAlerts.unshift(data);
+
+            // Re-render alerts based on active unit filter
+            renderAlerts();
+        }
+
+        socket.on('new_guard_alert', handleIncomingAlert);
+        socket.on('new_dispatch', handleIncomingAlert);
+
+
+
+        // 3. Render and Filter Function
+        function renderAlerts() {
+            const selectedUnit = document.getElementById('officer-select').value;
+            
+            // Filter alerts according to officer dropdown selection
+            const filtered = allAlerts.filter(alert => {
+                if (selectedUnit === 'ALL') return true;
+                return (alert.guard_info || '').includes(selectedUnit) || 
+                       (alert.assigned_guard || '').includes(selectedUnit) ||
+                       (alert.guard_id || '').includes(selectedUnit);
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<p style="color: #64748b;">No dispatches matched for unit filter '${selectedUnit}'.</p>`;
+                return;
+            }
+
+            container.innerHTML = '';
+            filtered.forEach((alert, index) => {
+                const card = document.createElement('div');
+                card.className = 'alert-card';
+                const threatLvl = alert.threat_level || alert.threat_type || 'HIGH';
+                const assigned = alert.guard_info || alert.assigned_guard || alert.guard_id || 'Assigned Officer';
+                const zone = alert.zone || alert.target_zone || 'Unknown Zone';
+                const detailsText = typeof alert.details === 'object' && alert.details !== null
+                    ? (alert.details.threat_type || alert.details.instruction || JSON.stringify(alert.details))
+                    : (alert.details || alert.instruction || 'Automated Threat Event');
+
+                card.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <h4 style="margin: 0; color: #f87171;">🚨 DISPATCH DIRECTIVE: ${assigned}</h4>
+                        <span style="background: #dc2626; color: white; padding: 2px 8px; border-radius: 4px; font-size: 12px;">${threatLvl}</span>
+                    </div>
+                    <p style="margin: 8px 0;"><strong>Zone:</strong> ${zone}</p>
+                    <p style="margin: 8px 0;"><strong>Details:</strong> ${detailsText}</p>
+                    <p style="margin: 8px 0; font-size: 12px; color: #94a3b8;"><strong>Timestamp:</strong> ${alert.timestamp || 'Just Now'}</p>
+                    <button class="btn-ack" onclick="acknowledgeAlert(this, '${alert.action_id || index}')">Acknowledge & En Route</button>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function filterAlerts() {
+            renderAlerts();
+        }
+
+        function acknowledgeAlert(btn, actionId) {
+            btn.innerText = '✓ Acknowledged & En Route';
+            btn.style.background = '#059669';
+            btn.disabled = true;
+
+            // Emit confirmation event back to central server
+            socket.emit('guard_acknowledge', { action_id: actionId, timestamp: new Date().toISOString() });
+        }
+    </script>
+</body>
+</html>

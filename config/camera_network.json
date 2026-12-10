@@ -1,0 +1,246 @@
+{
+  "facility": "SENTINEL-X Surveillance Command Facility",
+  "timezone": "Asia/Kolkata",
+  "cameras": [
+    {
+      "camera_id": "cam_office",
+      "cam_num": "CAM-01",
+      "name": "CAM-01 ATM",
+      "clean_name": "ATM",
+      "zone_id": "zone_atm",
+      "zone_name": "ATM",
+      "location": "ATM",
+      "fov_description": "ATM vestibule monitoring",
+      "fps": 30.0,
+      "video": "Burglary001_x264A.mp4",
+      "video_path": "Burglary001_x264A.mp4",
+      "connected_cameras": ["cam_park"],
+      "gateways": [
+        {
+          "gateway_id": "GW_ATM_TO_LINKWAY",
+          "target_zone": "zone_linkway",
+          "target_camera": "cam_park",
+          "boundary": [[580, 150], [580, 450]],
+          "normal_vector": [1.0, 0.0],
+          "expected_transit_sec": 4.0
+        }
+      ]
+    },
+    {
+      "camera_id": "cam_park",
+      "cam_num": "CAM-02",
+      "name": "CAM-02 Ground Floor East-West Linkway",
+      "clean_name": "Ground Floor East-West Linkway",
+      "zone_id": "zone_linkway",
+      "zone_name": "Ground Floor East-West Linkway",
+      "location": "Ground Floor East-West Linkway",
+      "fov_description": "Ground Floor East-West Linkway",
+      "fps": 30.0,
+      "video": "Normal_Videos005_x264.mp4",
+      "video_path": "Normal_Videos005_x264.mp4",
+      "connected_cameras": ["cam_office", "cam_parking"],
+      "gateways": [
+        {
+          "gateway_id": "GW_LINKWAY_TO_ATM",
+          "target_zone": "zone_atm",
+          "target_camera": "cam_office",
+          "boundary": [[40, 150], [40, 450]],
+          "normal_vector": [-1.0, 0.0],
+          "expected_transit_sec": 4.0
+        },
+        {
+          "gateway_id": "GW_LINKWAY_TO_TRANSIT",
+          "target_zone": "zone_transit_hub",
+          "target_camera": "cam_parking",
+          "boundary": [[580, 150], [580, 450]],
+          "normal_vector": [1.0, 0.0],
+          "expected_transit_sec": 4.5
+        }
+      ]
+    },
+    {
+      "camera_id": "cam_parking",
+      "cam_num": "CAM-03",
+      "name": "CAM-03 Vertical Transit Hub",
+      "clean_name": "Vertical Transit Hub",
+      "zone_id": "zone_transit_hub",
+      "zone_name": "Vertical Transit Hub",
+      "location": "Vertical Transit Hub",
+      "fov_description": "Vertical Transit Hub corridor and stairs",
+      "fps": 30.0,
+      "video": "Stealing004_x264.mp4",
+      "video_path": "Stealing004_x264.mp4",
+      "connected_cameras": ["cam_park", "cam_pedestrian"],
+      "gateways": [
+        {
+          "gateway_id": "GW_TRANSIT_TO_LINKWAY",
+          "target_zone": "zone_linkway",
+          "target_camera": "cam_park",
+          "boundary": [[40, 150], [40, 450]],
+          "normal_vector": [-1.0, 0.0],
+          "expected_transit_sec": 4.5
+        },
+        {
+          "gateway_id": "GW_TRANSIT_TO_UPPER_CORRIDOR",
+          "target_zone": "zone_upper_corridor",
+          "target_camera": "cam_pedestrian",
+          "boundary": [[580, 150], [580, 450]],
+          "normal_vector": [1.0, 0.0],
+          "expected_transit_sec": 5.0
+        }
+      ]
+    },
+    {
+      "camera_id": "cam_pedestrian",
+      "cam_num": "CAM-04",
+      "name": "CAM-04 Upper-floor corridor",
+      "clean_name": "Upper-floor corridor",
+      "zone_id": "zone_upper_corridor",
+      "zone_name": "Upper-floor corridor",
+      "location": "Upper-floor corridor",
+      "fov_description": "Upper-floor corridor pedestrian view",
+      "fps": 30.0,
+      "video": "Normal_Videos043_x264.mp4",
+      "video_path": "Normal_Videos043_x264.mp4",
+      "connected_cameras": ["cam_parking", "cam_restaurant"],
+      "gateways": [
+        {
+          "gateway_id": "GW_UPPER_CORRIDOR_TO_TRANSIT",
+          "target_zone": "zone_transit_hub",
+          "target_camera": "cam_parking",
+          "boundary": [[40, 150], [40, 450]],
+          "normal_vector": [-1.0, 0.0],
+          "expected_transit_sec": 5.0
+        },
+        {
+          "gateway_id": "GW_UPPER_CORRIDOR_TO_EXIT",
+          "target_zone": "zone_perimeter_exit",
+          "target_camera": "cam_restaurant",
+          "boundary": [[580, 150], [580, 450]],
+          "normal_vector": [1.0, 0.0],
+          "expected_transit_sec": 5.5
+        }
+      ]
+    },
+    {
+      "camera_id": "cam_restaurant",
+      "cam_num": "CAM-05",
+      "name": "CAM-05 Perimeter Exit",
+      "clean_name": "Perimeter Exit",
+      "zone_id": "zone_perimeter_exit",
+      "zone_name": "Perimeter Exit",
+      "location": "Perimeter Exit",
+      "fov_description": "Perimeter exit gates and threshold",
+      "fps": 30.0,
+      "video": "Assault025_x264.mp4",
+      "video_path": "Assault025_x264.mp4",
+      "connected_cameras": ["cam_pedestrian", "cam_road"],
+      "gateways": [
+        {
+          "gateway_id": "GW_EXIT_TO_UPPER_CORRIDOR",
+          "target_zone": "zone_upper_corridor",
+          "target_camera": "cam_pedestrian",
+          "boundary": [[40, 150], [40, 450]],
+          "normal_vector": [-1.0, 0.0],
+          "expected_transit_sec": 5.5
+        },
+        {
+          "gateway_id": "GW_EXIT_TO_UPPER_VIEW",
+          "target_zone": "zone_upper_view",
+          "target_camera": "cam_road",
+          "boundary": [[580, 150], [580, 450]],
+          "normal_vector": [1.0, 0.0],
+          "expected_transit_sec": 4.0
+        }
+      ]
+    },
+    {
+      "camera_id": "cam_road",
+      "cam_num": "CAM-06",
+      "name": "CAM-06 Upper-floor view",
+      "clean_name": "Upper-floor view",
+      "zone_id": "zone_upper_view",
+      "zone_name": "Upper-floor view",
+      "location": "Upper-floor view",
+      "fov_description": "Upper-floor panoramic surveillance view",
+      "fps": 30.0,
+      "video": "RoadAccidents018_x264.mp4",
+      "video_path": "RoadAccidents018_x264.mp4",
+      "connected_cameras": ["cam_restaurant", "cam_shop"],
+      "gateways": [
+        {
+          "gateway_id": "GW_UPPER_VIEW_TO_EXIT",
+          "target_zone": "zone_perimeter_exit",
+          "target_camera": "cam_restaurant",
+          "boundary": [[40, 150], [40, 450]],
+          "normal_vector": [-1.0, 0.0],
+          "expected_transit_sec": 4.0
+        },
+        {
+          "gateway_id": "GW_UPPER_VIEW_TO_ENTRY",
+          "target_zone": "zone_entry_gate",
+          "target_camera": "cam_shop",
+          "boundary": [[580, 150], [580, 450]],
+          "normal_vector": [1.0, 0.0],
+          "expected_transit_sec": 4.0
+        }
+      ]
+    },
+    {
+      "camera_id": "cam_shop",
+      "cam_num": "CAM-07",
+      "name": "CAM-07 entry gate",
+      "clean_name": "entry gate",
+      "zone_id": "zone_entry_gate",
+      "zone_name": "entry gate",
+      "location": "entry gate",
+      "fov_description": "Facility entry gate surveillance",
+      "fps": 30.0,
+      "video": "Vandalism015_x264.mp4",
+      "video_path": "Vandalism015_x264.mp4",
+      "connected_cameras": ["cam_road", "cam_sidewalk"],
+      "gateways": [
+        {
+          "gateway_id": "GW_ENTRY_TO_UPPER_VIEW",
+          "target_zone": "zone_upper_view",
+          "target_camera": "cam_road",
+          "boundary": [[40, 150], [40, 450]],
+          "normal_vector": [-1.0, 0.0],
+          "expected_transit_sec": 4.0
+        },
+        {
+          "gateway_id": "GW_ENTRY_TO_PEDESTRIANS",
+          "target_zone": "zone_pedestrians",
+          "target_camera": "cam_sidewalk",
+          "boundary": [[580, 150], [580, 450]],
+          "normal_vector": [1.0, 0.0],
+          "expected_transit_sec": 3.5
+        }
+      ]
+    },
+    {
+      "camera_id": "cam_sidewalk",
+      "cam_num": "CAM-08",
+      "name": "CAM-08 Pedestrians",
+      "clean_name": "Pedestrians",
+      "zone_id": "zone_pedestrians",
+      "zone_name": "Pedestrians",
+      "location": "Pedestrians",
+      "fov_description": "Pedestrian walkway surveillance",
+      "fps": 30.0,
+      "video": "Assault018_x264.mp4",
+      "video_path": "Assault018_x264.mp4",
+      "connected_cameras": ["cam_shop"],
+      "gateways": [
+        {
+          "gateway_id": "GW_PEDESTRIANS_TO_ENTRY",
+          "target_zone": "zone_entry_gate",
+          "target_camera": "cam_shop",
+          "boundary": [[40, 150], [40, 450]],
+          "normal_vector": [-1.0, 0.0],
+          "expected_transit_sec": 3.5
+        }
+      ]
+    }
+  ]
+}
